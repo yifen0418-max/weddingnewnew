@@ -185,3 +185,687 @@
     .countdown-card {
       background: var(--card-glow);
       backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: 18px;
+      box-shadow: var(--soft-shadow);
+      padding: 0.9rem 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      color: var(--ink-main);
+    }
+
+    .countdown-num {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(1.6rem, 4.5vw, 2.4rem);
+      font-weight: 600;
+      line-height: 1;
+      color: var(--ink-main);
+      min-width: 2ch;
+      text-align: center;
+    }
+
+    .countdown-divider {
+      width: 1px;
+      height: 28px;
+      background: linear-gradient(180deg, transparent, var(--morandi-sun), transparent);
+      flex-shrink: 0;
+    }
+
+    .countdown-unit {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      color: var(--ink-muted);
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      line-height: 1;
+    }
+
+    section {
+      padding: 5rem 1.25rem;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-en {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.24em;
+      color: var(--morandi-sun);
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 3.8vw, 2.1rem);
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      margin-top: 0.25rem;
+    }
+
+    /* 垂直 V-Card 設計 */
+    .v-card {
+      background: #fffdf9;
+      border: 1px solid var(--border-soft);
+      border-radius: 24px;
+      box-shadow: var(--soft-shadow);
+      padding: 2.25rem 1.6rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 1.35rem;
+    }
+
+    .v-card-divider {
+      width: 48px;
+      height: 1px;
+      background: var(--morandi-sage);
+      opacity: 0.7;
+    }
+
+    .info-item-label {
+      font-size: 0.82rem;
+      letter-spacing: 0.18em;
+      color: var(--morandi-sun);
+      text-transform: uppercase;
+    }
+
+    .info-item-value {
+      font-size: 1.08rem;
+      color: var(--ink-main);
+      margin-top: 0.2rem;
+    }
+
+    /* 交通指引摺疊面板 (Accordion) */
+    .accordion {
+      width: 100%;
+      margin-top: 0.5rem;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .accordion-btn {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 1.05rem 0.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: inherit;
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-main);
+      cursor: pointer;
+    }
+
+    .accordion-icon {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.4rem;
+      color: var(--morandi-sun);
+      transition: transform 0.25s ease;
+    }
+
+    .accordion-btn[aria-expanded="true"] .accordion-icon {
+      transform: rotate(45deg);
+    }
+
+    .accordion-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s ease;
+    }
+
+    .accordion-panel.is-open {
+      grid-template-rows: 1fr;
+    }
+
+    .accordion-inner {
+      overflow: hidden;
+      text-align: left;
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+    }
+
+    .accordion-content {
+      padding: 0 0.25rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .accordion-link {
+      color: var(--morandi-sun);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* 表單樣式 */
+    .rsvp-form {
+      background: #fffdf9;
+      border: 1px solid var(--border-soft);
+      border-radius: 24px;
+      box-shadow: var(--soft-shadow);
+      padding: 2.25rem 1.6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .form-label {
+      font-size: 0.95rem;
+      letter-spacing: 0.06em;
+      color: var(--ink-main);
+    }
+
+    .form-label .en-tag {
+      font-family: "Cormorant Garamond", serif;
+      color: var(--morandi-sun);
+      letter-spacing: 0.14em;
+      margin-left: 0.35rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: var(--paper-bg);
+      color: var(--ink-main);
+      font-family: inherit;
+      font-size: 0.98rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--morandi-sun);
+      box-shadow: 0 0 0 3px rgba(212, 163, 115, 0.18);
+      background: #fffdf9;
+    }
+
+    /* 條件式區塊：預設隱藏 */
+    .conditional-fields {
+      display: none;
+      flex-direction: column;
+      gap: 1.35rem;
+      padding: 1.25rem;
+      border-radius: 16px;
+      background: rgba(141, 163, 153, 0.1);
+      border: 1px dashed rgba(141, 163, 153, 0.55);
+    }
+
+    .conditional-fields.is-visible {
+      display: flex;
+    }
+
+    .submit-btn {
+      margin-top: 0.5rem;
+      padding: 0.95rem 1.5rem;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--morandi-sun), #c38f5e);
+      color: #fffdf9;
+      font-family: inherit;
+      font-size: 1.02rem;
+      letter-spacing: 0.16em;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(212, 163, 115, 0.35);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.96;
+    }
+
+    .submit-status {
+      display: none;
+      padding: 1rem 1.2rem;
+      border-radius: 14px;
+      background: rgba(141, 163, 153, 0.18);
+      border: 1px solid var(--morandi-sage);
+      color: var(--ink-main);
+      text-align: center;
+      font-size: 0.96rem;
+    }
+
+    .submit-status.is-visible {
+      display: block;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.5rem 1.25rem 3.5rem;
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+      letter-spacing: 0.12em;
+    }
+
+    @media (max-width: 600px) {
+      .glass-nav-inner {
+        padding: 0.75rem 0.9rem;
+      }
+      .nav-links {
+        gap: 0.75rem;
+      }
+      .nav-links a {
+        font-size: 0.82rem;
+      }
+      .countdown-wrap {
+        gap: 0.45rem;
+      }
+      .countdown-card {
+        padding: 0.75rem 0.35rem;
+        gap: 0.35rem;
+        border-radius: 14px;
+      }
+      .v-card,
+      .rsvp-form {
+        padding: 1.65rem 1.15rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 固定毛玻璃導航列 -->
+  <header class="glass-nav">
+    <nav class="glass-nav-inner" aria-label="主導覽列">
+      <a href="#top" class="brand-mark">W &amp; Y</a>
+      <ul class="nav-links">
+        <li><a href="#about">關於我們</a></li>
+        <li><a href="#details">婚禮詳情</a></li>
+        <li><a href="#rsvp">出席回函</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- 首頁全螢幕封面 + 藝術感倒數計時器 -->
+  <main id="top" class="hero">
+    <p class="hero-eyebrow">Save the Date</p>
+    <h1 class="hero-names">偉峻 &amp; 逸芬</h1>
+    <p class="hero-slogan-en">BETTER TOGETHER</p>
+    <p class="hero-slogan-zh">一起把平凡的日子，過成喜歡的樣子。</p>
+
+    <div class="countdown-wrap" aria-label="婚禮倒數計時">
+      <div class="countdown-card">
+        <span id="days" class="countdown-num">00</span>
+        <span class="countdown-divider" aria-hidden="true"></span>
+        <span class="countdown-unit">DAYS</span>
+      </div>
+      <div class="countdown-card">
+        <span id="hours" class="countdown-num">00</span>
+        <span class="countdown-divider" aria-hidden="true"></span>
+        <span class="countdown-unit">HRS</span>
+      </div>
+      <div class="countdown-card">
+        <span id="minutes" class="countdown-num">00</span>
+        <span class="countdown-divider" aria-hidden="true"></span>
+        <span class="countdown-unit">MIN</span>
+      </div>
+      <div class="countdown-card">
+        <span id="seconds" class="countdown-num">00</span>
+        <span class="countdown-divider" aria-hidden="true"></span>
+        <span class="countdown-unit">SEC</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- 關於我們 -->
+  <section id="about">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-en">About Us</p>
+        <h2 class="section-title">關於我們</h2>
+      </div>
+      <div class="v-card">
+        <p class="info-item-label">Better Together</p>
+        <p class="info-item-value">
+          一起把平凡的日子，過成喜歡的樣子。感謝一路陪伴我們走過四季的親友，誠摯邀請你見證我們的幸福時刻。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 婚禮詳情（垂直 V-Card + 摺疊式交通指引） -->
+  <section id="details">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-en">Wedding Details</p>
+        <h2 class="section-title">婚禮詳情</h2>
+      </div>
+
+      <div class="v-card">
+        <div>
+          <p class="info-item-label">Date &amp; Banquet</p>
+          <p class="info-item-value">
+            <span class="no-wrap">2027 年 3 月 28 日（日）12:00 午宴</span>
+          </p>
+        </div>
+
+        <div class="v-card-divider"></div>
+
+        <div>
+          <p class="info-item-label">Venue</p>
+          <p class="info-item-value">
+            <span class="no-wrap">新莊典華</span>
+          </p>
+        </div>
+
+        <div class="v-card-divider"></div>
+
+        <div>
+          <p class="info-item-label">Address</p>
+          <p class="info-item-value">
+            <span class="no-wrap">新北市新莊區中央路469號</span>
+          </p>
+        </div>
+
+        <!-- 交通指引摺疊面板 (Accordion) -->
+        <div class="accordion">
+          <button
+            type="button"
+            class="accordion-btn"
+            aria-expanded="false"
+            aria-controls="transport-panel"
+            id="transport-trigger"
+          >
+            <span>交通指引 Transportation</span>
+            <span class="accordion-icon" aria-hidden="true">+</span>
+          </button>
+          <div id="transport-panel" class="accordion-panel" role="region" aria-labelledby="transport-trigger">
+            <div class="accordion-inner">
+              <div class="accordion-content">
+                <p>捷運：機場捷運 <span class="no-wrap">A4 新莊副都心站 2 號出口</span> 步行約 3 分鐘。</p>
+                <p>公車：<span class="no-wrap">捷運新莊副都心站（中央路）</span>、<span class="no-wrap">中原路站</span>。</p>
+                <p>停車：<span class="no-wrap">新莊典華 B2 停車場</span>（車位有限，亦可參考特約停車場與接駁資訊）。</p>
+                <p>
+                  官方指引：
+                  <a
+                    class="accordion-link"
+                    href="https://www.denwell.com/%E6%96%B0%E8%8E%8A-%E4%BA%A4%E9%80%9A%E8%B3%87%E8%A8%8A/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >典華新莊交通資訊</a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 出席回函 RSVP -->
+  <section id="rsvp">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-en">RSVP</p>
+        <h2 class="section-title">出席回函</h2>
+      </div>
+
+      <!-- 隱藏式 Iframe 提交技術 -->
+      <iframe
+        name="hidden_iframe"
+        id="hidden_iframe"
+        style="display: none;"
+        title="Google Forms 隱藏提交框架"
+      ></iframe>
+
+      <form
+        id="rsvp-form"
+        class="rsvp-form"
+        action="https://docs.google.com/forms/d/e/1FAIpQLSdk63kVFJ01c0FDL0sXSc3dgzlb7-PGeBFW1ifLG1njPRca1w/formResponse"
+        method="POST"
+        target="hidden_iframe"
+      >
+        <div class="form-group">
+          <label for="entry-name" class="form-label">姓名<span class="en-tag">NAME</span></label>
+          <input
+            id="entry-name"
+            name="entry.1886153940"
+            type="text"
+            class="form-control"
+            required
+            autocomplete="name"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="entry-relation" class="form-label">關係身分<span class="en-tag">RELATIONSHIP</span></label>
+          <select id="entry-relation" name="entry.2044940604" class="form-control" required>
+            <option value="">請選擇</option>
+            <option value="男方親友">男方親友</option>
+            <option value="女方親友">女方親友</option>
+            <option value="共同好友">共同好友</option>
+            <option value="同事夥伴">同事夥伴</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="entry-attendance" class="form-label">是否出席<span class="en-tag">ATTENDANCE</span></label>
+          <select id="entry-attendance" name="entry.1312972387" class="form-control" required>
+            <option value="">請選擇</option>
+            <option value="一定到">一定到</option>
+            <option value="不克出席">不克出席</option>
+            <option value="待確認">待確認</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="entry-email" class="form-label">電子信箱<span class="en-tag">EMAIL</span></label>
+          <input
+            id="entry-email"
+            name="entry.1731107194"
+            type="email"
+            class="form-control"
+            required
+            autocomplete="email"
+          />
+        </div>
+
+        <!-- 喜帖形式選擇 (entry.1905929130) -->
+        <div class="form-group">
+          <label for="invitation-type" class="form-label">喜帖形式<span class="en-tag">INVITATION TYPE</span></label>
+          <select id="invitation-type" name="entry.1905929130" class="form-control" required>
+            <option value="">請選擇</option>
+            <option value="電子喜帖">電子喜帖</option>
+            <option value="紙本喜帖">紙本喜帖</option>
+          </select>
+        </div>
+
+        <!-- 若選擇紙本喜帖，顯示收件地址與電話 -->
+        <div id="paper-invite-fields" class="conditional-fields" aria-live="polite">
+          <div class="form-group">
+            <label for="shipping-address" class="form-label">收件地址<span class="en-tag">SHIPPING ADDRESS</span></label>
+            <input
+              id="shipping-address"
+              name="entry.2093466386"
+              type="text"
+              class="form-control"
+              autocomplete="street-address"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="shipping-phone" class="form-label">聯絡電話<span class="en-tag">PHONE</span></label>
+            <input
+              id="shipping-phone"
+              name="entry.517248433"
+              type="tel"
+              class="form-control"
+              autocomplete="tel"
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="entry-guests" class="form-label">參加午宴人數<span class="en-tag">GUEST COUNT</span></label>
+          <input
+            id="entry-guests"
+            name="entry.1567260636"
+            type="number"
+            min="0"
+            step="1"
+            class="form-control"
+            required
+          />
+        </div>
+
+        <!-- 智能表單邏輯：參加午宴人數 > 0 才顯示 -->
+        <div id="conditional-fields" class="conditional-fields" aria-live="polite">
+          <div class="form-group">
+            <label for="entry-diet" class="form-label">飲食需求<span class="en-tag">DIETARY</span></label>
+            <select id="entry-diet" name="entry.1945371672" class="form-control">
+              <option value="">請選擇</option>
+              <option value="一般葷食">一般葷食</option>
+              <option value="蛋奶素">蛋奶素</option>
+              <option value="全素">全素</option>
+              <option value="不吃牛肉">不吃牛肉</option>
+              <option value="海鮮過敏">海鮮過敏</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="entry-highchair" class="form-label">是否需要兒童椅<span class="en-tag">HIGH CHAIR</span></label>
+            <select id="entry-highchair" name="entry.1887387302" class="form-control">
+              <option value="">請選擇</option>
+              <option value="不需要">不需要</option>
+              <option value="需要1張">需要1張</option>
+              <option value="需要2張">需要2張</option>
+              <option value="需要3張以上">需要3張以上</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="entry-note" class="form-label">祝福與備註<span class="en-tag">MESSAGE</span></label>
+          <textarea
+            id="entry-note"
+            name="entry.845217517"
+            rows="3"
+            class="form-control"
+          ></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">送出回函 SUBMIT</button>
+
+        <div id="submit-status" class="submit-status" role="status">
+          感謝您的回覆，我們已收到您的出席回函！
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p class="font-en">偉峻 &amp; 逸芬 · BETTER TOGETHER</p>
+  </footer>
+
+  <script>
+    // 1. 倒數計時器：2027 年 3 月 28 日 12:00 午宴開始
+    const weddingDate = new Date("2027-03-28T12:00:00+08:00").getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = Math.max(0, weddingDate - now);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("days").textContent = String(days).padStart(2, "0");
+      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // 2. 交通指引摺疊面板 (Accordion)
+    const accordionTrigger = document.getElementById("transport-trigger");
+    const accordionPanel = document.getElementById("transport-panel");
+
+    accordionTrigger.addEventListener("click", () => {
+      const expanded = accordionTrigger.getAttribute("aria-expanded") === "true";
+      accordionTrigger.setAttribute("aria-expanded", String(!expanded));
+      accordionPanel.classList.toggle("is-open", !expanded);
+    });
+
+    // 3. 喜帖形式邏輯：選擇紙本喜帖才顯示收件地址與電話
+    const invitationTypeSelect = document.getElementById("invitation-type");
+    const paperInviteFields = document.getElementById("paper-invite-fields");
+    const shippingAddressInput = document.getElementById("shipping-address");
+    const shippingPhoneInput = document.getElementById("shipping-phone");
+
+    function syncPaperInviteFields() {
+      const isPaper = invitationTypeSelect.value === "紙本喜帖";
+      paperInviteFields.classList.toggle("is-visible", isPaper);
+      shippingAddressInput.required = isPaper;
+      shippingPhoneInput.required = isPaper;
+
+      if (!isPaper) {
+        shippingAddressInput.value = "";
+        shippingPhoneInput.value = "";
+      }
+    }
+
+    invitationTypeSelect.addEventListener("change", syncPaperInviteFields);
+
+    // 4. 智能表單邏輯：參加午宴人數 > 0 才顯示飲食需求與兒童椅
+    const guestsInput = document.getElementById("entry-guests");
+    const conditionalFields = document.getElementById("conditional-fields");
+    const dietSelect = document.getElementById("entry-diet");
+    const highchairSelect = document.getElementById("entry-highchair");
+
+    function syncConditionalFields() {
+      const count = parseInt(guestsInput.value, 10);
+      const show = !Number.isNaN(count) && count > 0;
+      conditionalFields.classList.toggle("is-visible", show);
+
+      if (!show) {
+        dietSelect.value = "";
+        highchairSelect.value = "";
+      }
+    }
+
+    guestsInput.addEventListener("input", syncConditionalFields);
+    guestsInput.addEventListener("change", syncConditionalFields);
+
+    // 5. 隱藏式 Iframe 提交回呼
+    const rsvpForm = document.getElementById("rsvp-form");
+    const submitStatus = document.getElementById("submit-status");
+    let isSubmitting = false;
+
+    rsvpForm.addEventListener("submit", () => {
+      isSubmitting = true;
+      submitStatus.classList.remove("is-visible");
+    });
+
+    document.getElementById("hidden_iframe").addEventListener("load", () => {
+      if (!isSubmitting) return;
+      isSubmitting = false;
+      submitStatus.classList.add("is-visible");
+      rsvpForm.reset();
+      syncPaperInviteFields();
+      syncConditionalFields();
+    });
+  </script>
+</body>
+</html>
