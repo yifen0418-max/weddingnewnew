@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wedding Invitation | 偉峻 &amp; 逸芬 婚禮邀請函</title>
+
+  <!-- Google Fonts: Cormorant Garamond & Noto Serif TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+TC:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --morandi-sun: #d4a373;
+      --morandi-sage: #8da399;
+      --paper-bg: #f7f4ef;
+      --card-glow: rgba(255, 253, 250, 0.88);
+      --ink-main: #3e3a35;
+      --ink-muted: #726b62;
+      --border-soft: rgba(62, 58, 53, 0.14);
+      --soft-shadow: 0 12px 32px rgba(62, 58, 53, 0.08), 0 2px 8px rgba(212, 163, 115, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Noto Serif TC", "Cormorant Garamond", serif;
+      background-color: var(--paper-bg);
+      color: var(--ink-main);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-en {
+      font-family: "Cormorant Garamond", serif;
+      letter-spacing: 0.08em;
+    }
+
+    /* 手機版視覺優化：捷運站名、地址、關鍵地點不自動斷行跑版 */
+    .no-wrap {
+      white-space: nowrap;
+      display: inline-block;
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .no-wrap::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* 固定毛玻璃導航列 */
+    .glass-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(247, 244, 239, 0.72);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .glass-nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand-mark {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--ink-main);
+      text-decoration: none;
+      letter-spacing: 0.14em;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-main);
+      font-size: 0.92rem;
+      letter-spacing: 0.06em;
+      position: relative;
+      padding-bottom: 2px;
+      white-space: nowrap;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1.5px;
+      background: var(--morandi-sun);
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* 首頁全螢幕封面 */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 5.5rem 1.25rem 3rem;
+      background:
+        linear-gradient(180deg, rgba(62, 58, 53, 0.36) 0%, rgba(141, 163, 153, 0.28) 55%, rgba(247, 244, 239, 0.96) 100%),
+        url("https://i.postimg.cc/v86cm7Pv/0M8A6883-1.jpg") center / cover no-repeat;
+      color: #fffdf9;
+    }
+
+    .hero-eyebrow {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+      opacity: 0.95;
+    }
+
+    .hero-names {
+      font-size: clamp(2.2rem, 6.5vw, 4.1rem);
+      font-weight: 500;
+      line-height: 1.18;
+      letter-spacing: 0.14em;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.26);
+    }
+
+    .hero-slogan-en {
+      font-family: "Cormorant Garamond", serif;
+      margin-top: 0.85rem;
+      font-size: clamp(1.05rem, 2.8vw, 1.45rem);
+      letter-spacing: 0.28em;
+      opacity: 0.96;
+    }
+
+    .hero-slogan-zh {
+      margin-top: 0.45rem;
+      font-size: clamp(0.98rem, 2.4vw, 1.18rem);
+      letter-spacing: 0.14em;
+      opacity: 0.95;
+    }
+
+    /* 藝術感倒數計時器 */
+    .countdown-wrap {
+      margin-top: 2.5rem;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(68px, 1fr));
+      gap: 0.75rem;
+      width: 100%;
+      max-width: 620px;
+    }
+
+    .countdown-card {
+      background: var(--card-glow);
+      backdrop-filter: blur(10px);
